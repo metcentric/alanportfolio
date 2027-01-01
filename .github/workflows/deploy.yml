@@ -12,16 +12,16 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      HOST: ${{ secrets.IONOS_HOST }}
+      USER: ${{ secrets.IONOS_USER }}
+      PASS: ${{ secrets.IONOS_PASS }}
+      DIR: ${{ secrets.IONOS_PATH }}
     steps:
       - name: Check IONOS settings
         id: cfg
-        env:
-          HOST: ${{ secrets.IONOS_HOST }}
-          USER: ${{ secrets.IONOS_USER }}
-          PASS: ${{ secrets.IONOS_PASS }}
-          DIR: ${{ secrets.IONOS_PATH }}
         run: |
-          if [ -z "$HOST" ] || [ -z "$USER" ] || [ -z "$PASS" ] || [ -z "$DIR" ]; then
+          if [ -z "$HOST" ] || [ -z "$USER" ] || [ -z "$PASS" ]; then
             echo "IONOS secrets not set yet; skipping deploy."
             echo "ready=false" >> "$GITHUB_OUTPUT"
           else
@@ -31,20 +31,29 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.cfg.outputs.ready == 'true'
 
+      - name: Install lftp
+        if: steps.cfg.outputs.ready == 'true'
+        run: sudo apt-get install -y -qq lftp >/dev/null
+
+      - name: Safety check (list only, deletes nothing)
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          T="${DIR:-.}"
+          lftp -u "$USER","$PASS" "sftp://$HOST" -e "set sftp:auto-confirm yes; cd \"$T\"; pwd; cls -1a; bye" | tee listing.txt
+          if grep -Eiq '(^|/)(wp-config\.php|wp-content|wp-admin|wp-includes)/?$' listing.txt; then
+            echo "::error::Target folder contains WordPress files. Stopping without changing anything."
+            exit 1
+          fi
+
       - name: Mirror site to IONOS over SFTP
         if: steps.cfg.outputs.ready == 'true'
-        env:
-          HOST: ${{ secrets.IONOS_HOST }}
-          USER: ${{ secrets.IONOS_USER }}
-          PASS: ${{ secrets.IONOS_PASS }}
-          DIR: ${{ secrets.IONOS_PATH }}
         run: |
-          sudo apt-get install -y -qq lftp >/dev/null
+          T="${DIR:-.}"
           lftp -u "$USER","$PASS" "sftp://$HOST" -e "
             set sftp:auto-confirm yes;
             set net:max-retries 3;
             mirror --reverse --delete --verbose --parallel=4 \
               --exclude-glob .git* --exclude-glob .github/ \
               --exclude-glob README* --exclude-glob VERSION.txt \
-              ./ \"$DIR\";
+              ./ \"$T\";
             bye"

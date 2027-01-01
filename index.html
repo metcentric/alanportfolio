@@ -782,7 +782,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 Object.assign(LOGO,{"Consumer Cellular":{"src":"consumer-cellular.png"},"Thomas J. Henry Injury Attorneys":{"src":"tjh.svg"},"Intermedia Advertising":{"src":"intermedia.png"}});
 function logo(name){const L=LOGO[name];if(!L)return `<span class="wm" translate="no">${esc(name)}</span>`;const im=`<img src="${L.src}" alt="${esc(name)} logo" class="${L.inv?'inv':''}" translate="no" loading="lazy" decoding="async">`;return L.icon?`${im}<span class="wm" translate="no" style="margin-left:10px">${esc(name)}</span>`:im}
-const SPN={search:'Paid Search',social:'Paid Social',ctv:'CTV & Linear',prog:'Media Strategy',funnel:'Conversion Funnel Optimization',ai:'AI Systems Dev',infl:'Affiliates & Influencers',seo:'Organic SEO, GEO & ASO',crm:'CRM & E-Mail',abm:'Demand Generation & ABM',bi:'BI Dashboards',pr:'Social & PR',lead:'Team Leadership',creative:'Performance Creative Strategy'};
+const SPN={search:'Paid Search',social:'Paid Social',ctv:'CTV & Linear TV',prog:'Media Strategy',funnel:'Conversion Funnel Optimization',ai:'AI Systems Dev',infl:'Affiliates & Influencers',seo:'Organic SEO, GEO & ASO',crm:'CRM & E-Mail',abm:'Demand Generation & ABM',bi:'BI Dashboards',pr:'Social & PR',lead:'Team Leadership',creative:'Performance Creative Strategy'};
 
 /* creds */
 $('#edulist').innerHTML=EDU.map(e=>`<div class="ed"><img src="${LOGO[e.logo].src}" alt="${esc(e.org)} logo"><div><h3>${esc(e.title)}</h3><p>${esc(e.org)} · ${esc(e.note)}</p><p class="eyebrow edate">${esc(e.when)}</p></div></div>`).join('');
@@ -1084,7 +1084,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 /* 3D funnel (canvas, no library) */
 (function(){
   const cv=$('#funnel'),cx=cv.getContext('2d'),labs=$('#flabs');let W,H,DPR,run=!RM,tilt=.5,rot=0,drag=null;const SP=.252;
-  const ST=[{y:-1.25,r:1.55,n:'Reach',s:'CTV & Linear, Programmatic'},{y:-.6,r:1.18,n:'Engage',s:'Paid Social'},{y:.02,r:.86,n:'Intent',s:'Paid Search'},{y:.6,r:.58,n:'Convert',s:'Funnel Optimization'},{y:1.15,r:.36,n:'Lifetime Value',s:'AI-Driven Retention & LTV'}];
+  const ST=[{y:-1.25,r:1.55,n:'Reach',s:'CTV & Linear TV, Programmatic'},{y:-.6,r:1.18,n:'Engage',s:'Paid Social'},{y:.02,r:.86,n:'Intent',s:'Paid Search'},{y:.6,r:.58,n:'Convert',s:'Funnel Optimization'},{y:1.15,r:.36,n:'Lifetime Value',s:'AI-Driven Retention & LTV'}];
   ST.forEach(s=>{const d=el('div','flab',`<div><b>${s.n}</b><small>${s.s}</small></div>`);labs.appendChild(d);s.el=d});
   const N=900,P=[];const rad=y=>{if(y<=ST[0].y)return ST[0].r;for(let i=0;i<ST.length-1;i++){const a=ST[i],b=ST[i+1];if(y<=b.y){const k=(y-a.y)/(b.y-a.y);return a.r+(b.r-a.r)*k}}return ST[4].r*(1-(y-ST[4].y)*.8)};
   function spawn(p,init){p.y=init?ST[0].y+Math.random()*2.9:ST[0].y-.25-Math.random()*.2;p.a=Math.random()*Math.PI*2;p.f=.55+Math.random()*.45;p.v=.0022+Math.random()*.0026;p.leak=Math.random()<.42?ST[1+Math.floor(Math.random()*3)].y+Math.random()*.3:9;p.out=0;p.w=Math.random()*.9}

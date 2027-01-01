@@ -1,0 +1,50 @@
+name: Deploy to IONOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ionos-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check IONOS settings
+        id: cfg
+        env:
+          HOST: ${{ secrets.IONOS_HOST }}
+          USER: ${{ secrets.IONOS_USER }}
+          PASS: ${{ secrets.IONOS_PASS }}
+          DIR: ${{ secrets.IONOS_PATH }}
+        run: |
+          if [ -z "$HOST" ] || [ -z "$USER" ] || [ -z "$PASS" ] || [ -z "$DIR" ]; then
+            echo "IONOS secrets not set yet; skipping deploy."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.ready == 'true'
+
+      - name: Mirror site to IONOS over SFTP
+        if: steps.cfg.outputs.ready == 'true'
+        env:
+          HOST: ${{ secrets.IONOS_HOST }}
+          USER: ${{ secrets.IONOS_USER }}
+          PASS: ${{ secrets.IONOS_PASS }}
+          DIR: ${{ secrets.IONOS_PATH }}
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          lftp -u "$USER","$PASS" "sftp://$HOST" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            mirror --reverse --delete --verbose --parallel=4 \
+              --exclude-glob .git* --exclude-glob .github/ \
+              --exclude-glob README* --exclude-glob VERSION.txt \
+              ./ \"$DIR\";
+            bye"

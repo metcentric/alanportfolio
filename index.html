@@ -210,6 +210,17 @@ nav.top ul a:hover{opacity:1;color:var(--gd2)}
 .labtag{display:inline-flex;align-items:center;gap:10px;font-family:var(--sf);font-size:22px;color:var(--gd2);margin-bottom:18px}
 .labtag span{font-family:Manrope,sans-serif;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#140a0c;background:var(--gd);padding:5px 10px;border-radius:999px}
 #vidtool.lab .engine{background:radial-gradient(110% 90% at 70% 30%,#2a1215 0%,#140a0c 70%)}
+#skills{background:var(--cr2)}
+.skg{display:grid;grid-template-columns:1fr 1fr;gap:6px 48px}
+.skr{display:grid;grid-template-columns:190px 1fr 56px;align-items:center;gap:14px;padding:11px 4px;border-bottom:1px solid var(--line);background:none;border-top:0;border-left:0;border-right:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.skr b{font-size:15px;font-weight:700}
+.skr .tr{height:8px;border-radius:9px;background:rgba(74,8,18,.08);overflow:hidden}
+.skr .tr i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--rd),var(--gd));transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.skg.in .skr .tr i{transform:scaleX(var(--s))}
+.skr .y{font-family:var(--sf);font-weight:700;font-size:17px;color:var(--rd);text-align:right}
+.skr:hover b,.skr:focus-visible b{color:var(--rd)}
+@media (max-width:860px){.skg{grid-template-columns:1fr}.skr{grid-template-columns:150px 1fr 48px}}
+@media (prefers-reduced-motion:reduce){.skr .tr i{transition:none}}
 .tspec{margin:0 0 36px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 22px 6px;scroll-margin-top:80px}
 .tspech{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}.tspech b{font-family:var(--sf);font-size:22px;color:var(--rd)}.tspech span{font-size:13.5px;color:var(--mut)}
 #tools #radar3d{height:540px}
@@ -521,6 +532,13 @@ a.bt:hover .ext,a.bt:focus-visible .ext{opacity:1}
     <div id="bwall"></div>
   </div>
 </section>
+<section id="skills">
+  <div class="wrap">
+    <div class="shead"><div><p class="eyebrow">Skills</p><h2>Years of hands-on leadership, by specialty.</h2></div></div>
+    <div class="skg" id="skg" role="list"></div>
+  </div>
+</section>
+
 <section id="cases" class="dark">
   <div class="wrap">
     <div class="shead">
@@ -915,6 +933,14 @@ document.querySelectorAll('.vh').forEach((h,r)=>h.querySelectorAll('span').forEa
 /* specialties */
 const yrs=k=>jobs.filter(j=>j.sp.includes(k)).reduce((s,j)=>s+(j.b-j.a),0);
 const SK=['search','social','ctv','prog','funnel','infl','seo','crm','pr','abm','bi','lead','ai'];const Y=Object.fromEntries(SK.map(k=>[k,Math.round(yrs(k))]));Y.social=18;Y.abm=14;Y.creative=15;Y.bi=16;Y.infl=11;Y.seo=20;Y.crm=16;Y.pr=14;Y.lead=13;Y.funnel=17;const YM=Math.max(...Object.values(Y));
+/* skills: streamlined bars */
+(function(){const g=$('#skg');if(!g)return;const SHORT={funnel:'Funnel | CRO',infl:'Affiliates | Influencers',seo:'SEO | GEO | ASO',crm:'CRM | E-Mail',abm:'Demand Gen | ABM'};
+  const ks=SK.slice().sort((a,b)=>Y[b]-Y[a]);
+  g.innerHTML=ks.map((k,i)=>`<button class="skr" role="listitem" data-k="${k}" title="${esc(spec[k]||'')}" aria-label="${esc(SPN[k])}, ${Y[k]} years. Show matching roles."><b>${esc(SHORT[k]||SPN[k])}</b><span class="tr"><i style="--s:${(Y[k]/YM).toFixed(3)};transition-delay:${i*60}ms"></i></span><span class="y num">${Y[k]} yrs</span></button>`).join('');
+  g.addEventListener('click',e=>{const b=e.target.closest('.skr');if(b&&typeof filt==='function')filt(b.dataset.k,true)});
+  if(RM){g.classList.add('in');return}
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){g.classList.add('in');o.disconnect()}},{threshold:.25}).observe(g);
+})();
 $('#splist').innerHTML=SK.map(k=>`<button class="spb" aria-pressed="false" data-sp="${k}"><b>${SPN[k]}</b><span class="y num">${Y[k]} yrs</span><p>${esc(spec[k])}</p><span class="bar"><i style="--s:${Y[k]/YM}"></i></span></button>`).join('');
 (function radar(){const s=$('#radar'),cx=260,cy=236,R=170,n=SK.length;let g='';
   const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]};

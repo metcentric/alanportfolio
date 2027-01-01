@@ -955,7 +955,7 @@ $('#splist').innerHTML=SK.map(k=>`<button class="spb" aria-pressed="false" data-
   ADS.forEach(a=>{a.el=document.createElement('div');a.el.className='ctb';a.lab=document.createElement('div');a.lab.className='ctl';a.lab.textContent=`Hook ${a.h} · Ad ${a.n}`;a.tag=document.createElement('em');a.num=document.createElement('span');a.el.append(a.tag,a.num);race.append(a.lab,a.el);a.y=HIDE});
   let raf,t0,lead=null,changes=0,flashUntil=0,played=false,best=2;
   let lastNow=0;function draw(T,now,snap){const dt=Math.min(.25,Math.max(0,(now-lastNow)/1000));lastNow=now;const ky=1-Math.exp(-dt/.18),ko=1-Math.exp(-dt/.25),kw=1-Math.exp(-dt/.12);const live=ADS.map(a=>({a,v:val(a,T)})).filter(o=>o.v!=null).sort((x,y)=>y.v-x.v);
-    const top=live[0].a;if(lead&&top!==lead){changes++;flashUntil=now+1800}lead=top;best=Math.max(best,CR(live[0].v));
+    const top=live[0].a;if(lead&&top!==lead){changes++;flashUntil=now+1800}lead=top;best=Math.max(best,CR(live[0].v));window.__race={T,best};
     ADS.forEach(a=>{const r=live.findIndex(o=>o.a===a),on=r>-1&&r<SLOTS,v=r>-1?live[r].v:70,isTop=a===top;
       const ty=on?r*RH:HIDE,to=on?1:0,tw=on?CR(v)/MAXCR:a.w;a.y+=(ty-a.y)*(snap?1:ky);a.o+=(to-a.o)*(snap?1:ko);a.w+=(tw-a.w)*(snap?1:kw);
       a.el.style.transform=a.lab.style.transform=`translateY(${a.y.toFixed(1)}px)`;a.el.style.opacity=a.o.toFixed(3);a.lab.style.opacity=(a.o*(isTop?1:.8)).toFixed(3);
@@ -1088,7 +1088,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 /* featured case: creative testing engine */
 (function(){
   const cv=document.getElementById('engine');if(!cv)return;const cx=cv.getContext('2d');let W,H,DPR,run=!RM,vis=false,t=0,wk=0;
-  const P=[];const WEEKS=52;
+  const P=[];const WEEKS=19;
   function size(){const r=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
   function spawn(){const z=Math.random();P.push({x:W*.04,y:H*(.36+Math.random()*.34),z,vx:.9+Math.random()*.7,win:Math.random()<.22,st:0,a:1,vy:0})}
   const gx=()=>W*.46, chartX=()=>W*.66;
@@ -1103,7 +1103,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
       cx.fillStyle=i===n-1||f<1?'rgba(240,226,190,.95)':'rgba(230,211,166,.55)';const bw=cw/n*.62;cx.fillRect(x0+i*cw/n,base-h,bw,h)}
     cx.beginPath();for(let i=0;i<=40;i++){const q=i/40;if(q>k)break;const c=1-.2*q;const y=top+ (1-c)*0+ (base-top)*(.18+ (1-c)*1.6);cx[i?'lineTo':'moveTo'](x0+q*cw,y)}
     cx.strokeStyle='rgba(248,242,228,.75)';cx.setLineDash([5,5]);cx.lineWidth=1.6;cx.stroke();cx.setLineDash([]);
-    cx.font='700 12px Manrope,sans-serif';cx.fillStyle='rgba(240,226,190,1)';cx.fillText('Conversion rate '+(2+2.5*k).toFixed(1)+'%',x0,top-14);
+    cx.font='700 12px Manrope,sans-serif';cx.fillStyle='rgba(240,226,190,1)';cx.fillText('Conversion rate '+(window.__race?window.__race.best:2+2.5*k).toFixed(1)+'%',x0,top-14);
     cx.fillStyle='rgba(248,242,228,.75)';cx.fillText('Cost per acquisition (dashed)',x0,top+2);
     cx.strokeStyle='rgba(230,211,166,.25)';cx.beginPath();cx.moveTo(x0-6,base+.5);cx.lineTo(x0+cw,base+.5);cx.stroke();
     // particles
@@ -1114,7 +1114,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
     [0,1,2].forEach(i=>ring(gx(),cy,22+i*10,H*.2+i*14,'rgba(230,211,166,.7)',false));
   }
   function step(){
-    const SP=.7,pt=t;t+=SP;if(Math.floor(t/4)>Math.floor(pt/4))spawn();if(Math.floor(t/18)>Math.floor(pt/18)){wk=wk>=WEEKS?0:wk+1;const e=document.querySelector('#ewk b');if(e)e.textContent=Math.max(1,wk)}
+    const SP=.7,pt=t;t+=SP;if(Math.floor(t/4)>Math.floor(pt/4))spawn();{const R=window.__race;wk=R?Math.min(WEEKS,R.T):0;const e=document.querySelector('#ewk b'),lbl=String(Math.min(WEEKS,Math.floor(wk))+1);if(e&&e.textContent!==lbl)e.textContent=lbl}
     const cy=H*.53;
     for(const p of P){
       if(p.st===0){p.x+=p.vx*(1+p.z*.5)*SP;p.y+=(cy-p.y)*.006*SP;if(p.x>=gx()){p.st=p.win?2:1;p.vy=p.win?0:(Math.random()<.5?-1:1)*(.4+Math.random())}}
@@ -1124,7 +1124,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   }
   function loop(){if(!run||!vis)return;step();draw();requestAnimationFrame(loop)}
   size();
-  if(RM){wk=WEEKS;for(let i=0;i<140;i++){spawn();}for(let i=0;i<220;i++)step();wk=WEEKS;draw();const e=document.querySelector('#ewk b');if(e)e.textContent=WEEKS}else{for(let i=0;i<200;i++)step();draw()}
+  if(RM){wk=WEEKS;for(let i=0;i<140;i++){spawn();}for(let i=0;i<220;i++)step();wk=WEEKS;draw();const e=document.querySelector('#ewk b');if(e)e.textContent=WEEKS+1}else{for(let i=0;i<200;i++)step();draw()}
   addEventListener('resize',()=>{size();draw()});
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&run)loop()},{threshold:.1}).observe(cv);
   })();

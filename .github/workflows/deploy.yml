@@ -55,7 +55,7 @@ jobs:
             set sftp:auto-confirm yes;
             set net:max-retries 3;
             set cmd:fail-exit yes;
-            cd \"$T\";
+            cd $T;
             rm -r -f .git .github listing.txt;
             mirror --reverse --delete --verbose --parallel=4 \
               -x '^\\.git/' -x '^\\.github/' -x '^\\.gitignore$' \

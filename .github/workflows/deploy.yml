@@ -38,9 +38,11 @@ jobs:
       - name: Safety check (list only, deletes nothing)
         if: steps.cfg.outputs.ready == 'true'
         run: |
+          set -o pipefail
           T="${DIR:-.}"
-          lftp -u "$USER","$PASS" "sftp://$HOST" -e "set sftp:auto-confirm yes; cd \"$T\"; pwd; cls -1a; bye" | tee listing.txt
-          if grep -Eiq '(^|/)(wp-config\.php|wp-content|wp-admin|wp-includes)/?$' listing.txt; then
+          L="$RUNNER_TEMP/listing.txt"
+          lftp -u "$USER","$PASS" "sftp://$HOST" -e "set sftp:auto-confirm yes; set cmd:fail-exit yes; cd \"$T\"; pwd; cls -1a; bye" | tee "$L"
+          if grep -Eiq '(^|/)(wp-config\.php|wp-content|wp-admin|wp-includes)/?$' "$L"; then
             echo "::error::Target folder contains WordPress files. Stopping without changing anything."
             exit 1
           fi
@@ -52,8 +54,11 @@ jobs:
           lftp -u "$USER","$PASS" "sftp://$HOST" -e "
             set sftp:auto-confirm yes;
             set net:max-retries 3;
+            set cmd:fail-exit yes;
+            cd \"$T\";
+            rm -r -f .git .github listing.txt;
             mirror --reverse --delete --verbose --parallel=4 \
-              --exclude-glob .git* --exclude-glob .github/ \
-              --exclude-glob README* --exclude-glob VERSION.txt \
-              ./ \"$T\";
+              -x '^\\.git/' -x '^\\.github/' -x '^\\.gitignore$' \
+              -x '^README' -x '^VERSION\\.txt$' \
+              ./ ./;
             bye"

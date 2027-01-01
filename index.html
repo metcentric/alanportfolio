@@ -384,7 +384,8 @@ dialog::backdrop{background:rgba(30,5,10,.72);backdrop-filter:blur(4px)}
 a.bt,.lrow a.logo{text-decoration:none;color:inherit;position:relative}
 .bt{position:relative}
 .bt:has(.bbadge){padding-top:34px}
-.bbadge{position:absolute;top:10px;left:10px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--rd);color:var(--gd2);padding:4px 8px;border-radius:999px;line-height:1}
+.bt:has(.bbadge){border-color:var(--gd);box-shadow:0 0 0 1px var(--gd) inset}
+.bbadge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(135deg,#e7cb6b,#c8a96a 55%,#a8853f);color:#4a0812;padding:6px 14px 5px;border-radius:0 0 10px 10px;line-height:1;box-shadow:0 3px 8px rgba(74,8,18,.18)}
 .bt .ext{position:absolute;top:14px;right:16px;font-size:14px;color:var(--gd3);opacity:0;transition:opacity .2s}
 a.bt:hover .ext,a.bt:focus-visible .ext{opacity:1}
 .lrow a.logo{transition:transform .2s,box-shadow .2s}.lrow a.logo:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(74,8,18,.12)}

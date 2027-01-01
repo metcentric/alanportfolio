@@ -62,3 +62,13 @@ jobs:
               -x '^README' -x '^VERSION\\.txt$' \
               ./ ./;
             bye"
+
+      - name: Verify (no .git or listing on server)
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          set -o pipefail
+          T="${DIR:-.}"; [ "$T" = "/" ] && T="."
+          lftp -u "$USER","$PASS" "sftp://$HOST" -e "set sftp:auto-confirm yes; set cmd:fail-exit yes; cd \"$T\"; cls -1a; bye" | tee "$RUNNER_TEMP/after.txt"
+          if grep -Eq '^(\.git|\.github|listing\.txt)/?$' "$RUNNER_TEMP/after.txt"; then
+            echo "::error::Hidden repo files still on the server."; exit 1
+          fi

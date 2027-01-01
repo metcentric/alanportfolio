@@ -97,8 +97,7 @@ nav.top ul a:hover{opacity:1;color:var(--gd2)}
 .bt .at{margin-top:auto;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gd3)}
 
 /* case studies */
-.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-@media (max-width:1180px){.cases{grid-template-columns:repeat(2,1fr)}}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 @media (max-width:960px){.cases{grid-template-columns:1fr}}
 .case{background:var(--cr);color:var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(230,211,166,.35)}
 .case .top{background:#fff;padding:22px;display:flex;gap:14px;align-items:center;min-height:90px;border-bottom:3px solid var(--gd)}
@@ -129,6 +128,7 @@ nav.top ul a:hover{opacity:1;color:var(--gd2)}
 .cleg span::before{content:"";width:16px;height:4px;border-radius:2px;background:var(--b2)}
 .cleg .k-bar::before{height:10px;width:10px;background:rgba(255,255,255,.35)}
 .cleg .k-a::before{background:rgba(255,255,255,.55)}
+.cleg .k-cr::before,.cleg .k-rpv::before{height:10px;width:10px}.cleg .k-cr::before{background:rgba(255,255,255,.75)}
 .slide .chart .ks b{font-size:42px}
 .slide .chart .ks span{font-size:15px;opacity:.85}
 .slide .chart .ks{margin-top:16px;gap:16px}
@@ -180,7 +180,34 @@ nav.top ul a:hover{opacity:1;color:var(--gd2)}
 .spb[aria-pressed="true"]{border-color:var(--rd2);background:#fff8ec;box-shadow:inset 4px 0 0 var(--gd)}
 #radar{width:100%;max-width:760px;margin:0 auto;display:block}
 #spec .spgrid{grid-template-columns:1fr}
+.ctest{margin-top:64px;border-top:1px solid rgba(231,203,107,.25);padding-top:40px}
+.ctesth{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.ctesth h3{font-family:var(--sf);font-size:clamp(24px,3vw,34px);line-height:1.15;margin-top:6px}
+.ctrp{font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:8px 16px;border:1px solid rgba(231,203,107,.5);background:transparent;color:inherit;cursor:pointer}
+.ctlead{opacity:.8;max-width:62ch;margin:10px 0 18px}
+.ctstat{display:flex;gap:26px;flex-wrap:wrap;font-size:14px;opacity:.9;margin-bottom:14px;align-items:baseline}.ctstat b{font-family:var(--sf);font-size:28px;color:var(--gd2,#e7cb6b);margin-right:5px}
+.ctrace{position:relative;height:330px;overflow:hidden}
+.ctb{position:absolute;top:0;left:130px;height:36px;border-radius:7px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-weight:800;font-size:13.5px;will-change:transform,width}
+.ctl{position:absolute;top:0;left:0;width:120px;text-align:right;font-size:13.5px;font-weight:700;line-height:36px;will-change:transform}
+.ctb em{font-style:normal;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;margin-right:auto;margin-left:10px;padding:3px 8px;border-radius:999px}
+.ctb .crown{background:#4a0812;color:#e7cb6b}.ctb .crown.flash{animation:ctfl .9s ease 2}.ctb .nw{background:rgba(248,242,228,.88);color:#4a0812}
+@keyframes ctfl{50%{background:#fff;color:#8e1a2c;transform:scale(1.12)}}
+.ctweek{position:absolute;right:0;bottom:0;font-family:var(--sf);font-size:clamp(36px,6vw,64px);opacity:.16}
+.ctnote{font-size:11.5px;opacity:.6;margin-top:8px}
+@media (max-width:640px){.ctb{left:96px}.ctl{width:88px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.ctb .crown.flash{animation:none}}
+#vidtool.lab{background:radial-gradient(90% 60% at 85% 0%,rgba(200,169,106,.16),transparent 60%),linear-gradient(rgba(231,203,107,.05) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(231,203,107,.05) 1px,transparent 1px) 0 0/44px 44px,#140a0c;border-top:3px solid var(--gd);border-bottom:3px solid var(--gd)}
+.labtag{display:inline-flex;align-items:center;gap:10px;font-family:var(--sf);font-size:22px;color:var(--gd2);margin-bottom:18px}
+.labtag span{font-family:Manrope,sans-serif;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#140a0c;background:var(--gd);padding:5px 10px;border-radius:999px}
+#vidtool.lab .engine{background:radial-gradient(110% 90% at 70% 30%,#2a1215 0%,#140a0c 70%)}
+.tspec{margin:0 0 36px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 22px 6px;scroll-margin-top:80px}
+.tspech{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}.tspech b{font-family:var(--sf);font-size:22px;color:var(--rd)}.tspech span{font-size:13.5px;color:var(--mut)}
+#tools #radar3d{height:540px}
 .rwrap{position:relative}
+#radar{display:none!important}
+#radar3d{width:100%;height:600px;display:block;cursor:grab;touch-action:pan-y}#radar3d:active{cursor:grabbing}
+@media (max-width:700px){#radar3d{height:440px}}
+.sronly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #splist[hidden],.rtip[hidden],#filters[hidden]{display:none!important}
 #radar .hit{fill:transparent;cursor:pointer;outline:none}
 #radar g.dot:focus-visible circle.d,#radar g.dot.act circle.d{fill:#8e1a2c;stroke:#c8a96a;r:9}
@@ -316,6 +343,8 @@ dialog::backdrop{background:rgba(30,5,10,.72);backdrop-filter:blur(4px)}
 .ewk{position:absolute;left:18px;bottom:14px;font-size:12px;color:rgba(248,242,228,.6)}
 .ewk b{color:var(--gd2);font-family:var(--sf);font-size:16px}
 .engine .playbtn{bottom:12px}
+.vengine{margin-top:48px}
+.vtl .btn{margin-top:22px}
 .heroedu{padding-top:8px;padding-bottom:56px}.heroedu .eyebrow{margin-bottom:14px}.heroedu .ed{background:var(--cr);border-color:rgba(230,211,166,.35)}.heroedu .ed h3{color:var(--ink)}
 
 #ai.lt{background:var(--cr2);border-top:1px solid var(--line)}
@@ -427,7 +456,6 @@ a.bt:hover .ext,a.bt:focus-visible .ext{opacity:1}
     <ul>
       <li><a href="#cases">Case Studies</a></li>
       <li><a href="#vidtool">AI Creative Engine</a></li>
-      <li><a href="#spec">Specialties</a></li>
       <li><a href="#tools">Tools</a></li>
       <li><a href="#career">Career</a></li>
     </ul>
@@ -451,7 +479,6 @@ a.bt:hover .ext,a.bt:focus-visible .ext{opacity:1}
       <canvas id="funnel" role="img" aria-label="3D growth funnel animation"></canvas>
       <div id="flabs" aria-hidden="true"></div>
       <figcaption></figcaption>
-      <button class="playbtn" id="fplay" aria-pressed="false">Pause Motion</button>
     </figure>
   </div>
   <div class="wrap"><div class="stats" id="stats"></div></div>
@@ -488,54 +515,10 @@ a.bt:hover .ext,a.bt:focus-visible .ext{opacity:1}
       <div class="cnav"><div class="cdots" id="cdots" role="tablist" aria-label="Choose a client win"></div><div class="carr"><button id="cplay" class="cplay" aria-pressed="false">Pause</button><button id="cprev" aria-label="Previous client win">←</button><button id="cnext" aria-label="Next client win">→</button></div></div>
     </div>
     <div class="cases" id="caselist" hidden></div>
-    <div class="feat" id="feat">
-      <div>
-        <p class="eyebrow">Featured Case Study · Outlier</p>
-        <h3>An AI creative engine that finds winners every week.</h3>
-        <p class="lede2">AI video and creative production feeds 20+ new concepts a week into paid social, display, affiliates and CTV. Each one is tested against LTV:CAC; the winners get scaled and the rest are cut fast.</p>
-        <div class="fstats"><div><b class="num">20+</b><span>new creatives tested a week</span></div><div><b class="num">+130%</b><span>total customers in 1 year</span></div><div><b class="num">+30%</b><span>LTV:CAC</span></div></div>
-        <button class="btn g" data-case="outlier">Read the Case Study</button>
-      </div>
-      <figure class="engine" aria-label="Animation: new AI-made creatives flow into a testing gate; winners turn gold and feed a customer-growth chart that climbs to plus 130 percent while cost per acquisition falls.">
-        <canvas id="engine" role="img" aria-label="Creative testing engine animation"></canvas>
-        <div class="elab" style="left:14%">Generate<small>AI video &amp; creative</small></div>
-        <div class="elab" style="left:46%">Test<small>vs. LTV:CAC</small></div>
-        <div class="elab" style="left:80%">Scale<small>winners only</small></div>
-        <div class="ewk" id="ewk">Week <b class="num">1</b> · illustrative, ends at actual results</div>
-        <button class="playbtn" id="eplay" aria-pressed="false">Pause Motion</button>
-      </figure>
-    </div>
   </div>
 </section>
 
-<section id="vidtool" class="dark">
-  <div class="wrap">
-    <div class="shead">
-      <div><p class="eyebrow">AI Product &middot; Video Ad Creation</p><h2>A video ad engine that never runs out of fresh creative.</h2></div>
-    </div>
-    <div class="vt">
-      <div class="vtl">
-        <p class="vtlead">I&rsquo;m building <span class="vtname">my AI video ad tool</span>: it learns a brand from its website, then keeps new on-brand video ads and variants coming for Meta, TikTok and CTV, so teams can keep testing and beat ad fatigue.</p>
-        <ul class="aibul">
-          <li>Brand colors, fonts, logo rules and disclaimers locked on every variant</li>
-          <li>Every idea round learns from the ratings of the last one</li>
-          <li>A free rough cut and a human approval before anything is generated</li>
-        </ul>
-        <div class="vtree" role="img" aria-label="One creative idea branching into three hooks, each cut for Reels, TikTok and CTV: nine ads from one idea">
-          <div class="vroot"><small>1 idea</small><b>Creative concept</b></div>
-          <div class="vhooks">
-            <div class="vh"><b>Hook A</b><span><i class="v"></i>Reels</span><span><i class="v"></i>TikTok</span><span><i class="h"></i>CTV</span></div>
-            <div class="vh"><b>Hook B</b><span><i class="v"></i>Reels</span><span><i class="v"></i>TikTok</span><span><i class="h"></i>CTV</span></div>
-            <div class="vh"><b>Hook C</b><span><i class="v"></i>Reels</span><span><i class="v"></i>TikTok</span><span><i class="h"></i>CTV</span></div>
-          </div>
-          <p class="vtot"><b class="num">9</b> on-brand ads from one idea</p>
-        </div>
-      </div>
-      <ol class="vsteps" id="vsteps"></ol>
-    </div>
-  </div>
-</section>
-<section id="ai" class="lt">
+<section id="ai" class="lt" hidden style="display:none">
   <div class="wrap">
     <div class="shead">
       <div><p class="eyebrow">AI Project &amp; Workflow Example</p><h2>A content engine that researches, drafts and waits for my approval.</h2></div>
@@ -558,24 +541,52 @@ a.bt:hover .ext,a.bt:focus-visible .ext{opacity:1}
 </section>
 
 
-<section id="spec">
-  <div class="wrap">
-    <div class="shead">
-      <div><p class="eyebrow">Specialties</p><h2>One growth system.</h2></div>
-    </div>
-    <div class="spgrid">
-      <div class="splist" id="splist" hidden></div>
-      <div class="rwrap"><svg id="radar" viewBox="-120 0 760 490" role="img" aria-label="Radar chart of years of experience by specialty"></svg><div class="rtip" id="rtip" role="status" aria-live="polite" hidden></div></div>
-    </div>
-  </div>
-</section>
-
 <section id="tools" style="background:var(--cr2)">
   <div class="wrap">
     <div class="shead">
       <div><p class="eyebrow">Tools &amp; Platforms</p><h2>The growth stack I run on.</h2></div>
     </div>
+    <div class="tspec" id="spec" hidden style="display:none">
+      <p class="tspech"><b>One growth system</b><span>Years of hands-on leadership by specialty. Drag to spin, hover for details, click to filter the career timeline.</span></p>
+      <div class="spgrid">
+      <div class="splist" id="splist" hidden></div>
+      <div class="rwrap"><canvas id="radar3d" aria-hidden="true"></canvas><div class="sronly" id="r3keys" role="group" aria-label="Specialties: years of experience"></div><svg id="radar" viewBox="-120 0 760 490" role="img" aria-label="Radar chart of years of experience by specialty"></svg><div class="rtip" id="rtip" role="status" aria-live="polite" hidden></div></div>
+    </div>
+    </div>
     <div class="tgroups" id="tgroups"></div>
+  </div>
+</section>
+
+<section id="vidtool" class="dark lab">
+  <div class="wrap">
+    <div class="shead">
+      <div><p class="labtag"><span>Independent project</span>The Lab</p><p class="eyebrow">AI Creative Engine</p><h2>A video ad engine that never runs out of fresh creative.</h2></div>
+    </div>
+    <div class="vt">
+      <div class="vtl">
+        <p class="vtlead">I&rsquo;m building <span class="vtname">my own AI video ad tool</span>: it learns a brand from its website, then keeps new on-brand video ads and variants coming for Meta, TikTok and CTV, so teams can keep testing and beat ad fatigue.</p>
+        <ul class="aibul">
+          <li>Brand colors, fonts, logo rules and disclaimers locked on every variant</li>
+          <li>Every idea round learns from the ratings of the last one</li>
+          <li>A free rough cut and a human approval before anything is generated</li>
+        </ul>
+      </div>
+      <ol class="vsteps" id="vsteps"></ol>
+    </div>
+    <div class="ctest" id="ctest">
+      <div class="ctesth"><div><p class="eyebrow">Always-on testing</p><h3>Then it never stops finding the next winner.</h3></div><button class="ctrp" id="ctrp" type="button">Replay</button></div>
+      <p class="ctlead">Twenty weeks measured on conversion rate: new hooks keep entering, and each time one outperforms the leader, the champion gets knocked down the list.</p>
+      <div class="ctstat" id="ctstat"></div>
+      <div class="ctrace" id="ctrace" role="img" aria-label="Animated bar race of ad creatives over 20 weeks; the top ad changes three times as new hooks enter and outperform the leader."><div class="ctweek" id="ctweek">Week 1</div></div>
+      <p class="ctnote">Illustrative test data: conversion rate climbs from 2.0% to 4.5% as winners replace each other.</p>
+    </div>
+    <div class="vengine"><figure class="engine" aria-label="Animation: new AI-made creatives flow into a testing gate; winners turn gold and feed a chart where conversion rate climbs from 2 to 4.5 percent while cost per acquisition falls (illustrative).">
+        <canvas id="engine" role="img" aria-label="Creative testing engine animation"></canvas>
+        <div class="elab" style="left:14%">Generate<small>AI video &amp; creative</small></div>
+        <div class="elab" style="left:46%">Test<small>vs. LTV:CAC</small></div>
+        <div class="elab" style="left:80%">Scale<small>winners only</small></div>
+        <div class="ewk" id="ewk">Week <b class="num">1</b> · illustrative</div>
+      </figure></div>
   </div>
 </section>
 
@@ -612,37 +623,37 @@ const jobs=[
    sum:'Drive subscriber and revenue growth across paid, organic and community channels, with a $7M growth P&L and a team of 4 specialists.',
    feat:['AI-driven stack for creative, optimization, attribution and reporting','CTV launched as a performance channel in Q4 2025','AI video engine testing 20+ new creatives a week','MMM and MTA attribution built with data science','Led international expansion into Spain and the UK'],
    tools:['AppsFlyer','Mixpanel','Segment','Braze','RevenueCat','Looker Studio','Arcads','Higgsfield','ElevenLabs','n8n','Claude'],
-   sp:['social','ctv','prog','funnel','ai','infl','seo','crm','creative','bi','pr'],
+   sp:['social','ctv','prog','funnel','ai','infl','seo','crm','creative','bi','pr','lead'],
    cl:[['Outlier','+130%','total customers in 1 year, with LTV:CAC up 30%'],['Outlier CTV','250%','ROAS on $150K a month, from Q4 2025']], cs:'outlier'},
   {a:2021.92,b:2025.5,w:'2021–2025',t:'VP, Digital',c:'Intermedia Advertising',l:'Woodland Hills, CA',
    sum:'Owned the agency’s entire digital practice: $70M a year in paid search and social, SEO, programmatic, affiliate and CTV for direct-response brands, and a team of 8.',
    feat:['Managed digital spend grown 40%+ from 2022 to 2025','MMM and MTA attribution, CDPs and identity graphs','40+ direct CTV and publisher supply partnerships','AI campaign automation and reporting dashboards'],
    tools:['The Trade Desk','Amazon DSP','Vibe.co','Innovid','Adobe CDP','VWO','Northbeam','Haus','Power BI','Clay','HubSpot'],
-   sp:['search','social','ctv','prog','funnel','ai','infl','seo','crm','abm','creative','bi','pr'],
-   cl:[['CarShield','130,000','new customers in 2024 at 3.2 LTV:CAC'],['True Classic Tees','25,000','new customers a month, 20% under CPA goal'],['National Debt Relief','$180M','in loans from 19,500 borrowers in 2024'],['HairClub','6,000','new patients a month, 18% over target'],['Relaxium','22,000','subscriptions a month'],['LifeVac','',''],['Aegis Living','','']], cs:'intermedia'},
+   sp:['search','social','ctv','prog','funnel','ai','infl','seo','crm','abm','creative','bi','pr','lead'],
+   cl:[['CarShield','130,000','new customers in 2024 at 3.2 LTV:CAC'],['True Classic Tees','25,000','new customers a month, 20% under CPA goal'],['National Debt Relief','$180M','in loans from 19,500 borrowers in 2024'],['HairClub','6,000','new patients a month, 18% over target'],['Relaxium','22,000','subscriptions a month'],['LifeVac','',''],['Aegis Living','','']], cs:'carshield'},
   {a:2019.6,b:2021.92,w:'2019–2021',t:'Director, Digital Media & Strategy',c:'Havas Edge',l:'Carlsbad, CA',
    sum:'Grew the department’s managed media by $18M+ in 2 years across the agency’s largest digital clients, and built a team of 10.',
    feat:['Campaign audits and pitches for 50+ prospects, 30%+ win rate','Continuous testing loops with creative and data science','Programmatic and CTV acquisition for DraftKings','CTV incrementality and geo holdout testing'],
    tools:['The Trade Desk','Innovid','Extreme Reach','VWO','Google Ads','Meta Ads'],
-   sp:['search','social','ctv','prog','funnel','abm','creative','bi','pr'],
+   sp:['search','social','ctv','prog','funnel','abm','creative','bi','pr','lead'],
    cl:[['Hungryroot','$5M→$12M','media budget grown with creative work and programmatic'],['DraftKings','35,000','first deposits a month at 4.1 LTV:CAC'],['Norton LifeLock','',''],['Viasat','',''],['SoClean','',''],['Blue Nile','','']]},
   {a:2017.8,b:2019.55,w:'2017–2019',t:'Director, Performance Media',c:'Motive Interactive',l:'App growth agency · San Diego, CA',
    sum:'Grew the performance media team from 2 to 6 in 2 years and kept 90%+ of assigned clients.',
    feat:['Paid search, social, programmatic, CTV and affiliates in one plan','In-house buying platform across in-app exchanges','LiveRamp audiences with AppsFlyer measurement'],
    tools:['AppLovin','Index Exchange','LiveRamp','AppsFlyer','Google Ads','Meta Ads'],
-   sp:['search','social','ctv','prog','infl','bi','pr'],
-   cl:[['Apple Music','80,000','paid subscriptions a month at 600% ROAS'],['NerdWallet','',''],['Lyft','',''],['Ibotta','','']], cs:'motive'},
+   sp:['search','social','ctv','prog','infl','bi','pr','lead'],
+   cl:[['Apple Music','80,000','paid subscriptions a month at 600% ROAS'],['NerdWallet','',''],['Ibotta','','']], cs:'motive'},
   {a:2015.2,b:2017.8,w:'2015–2017',t:'Senior Director of Performance Marketing',c:'MainPath Marketing',l:'San Diego, CA',
    sum:'Led a team of 5 across paid, organic and content for 30+ B2C and B2B clients.',
    feat:['Moved KPIs from cost per booking to total ROAS','Continuous CRO experimentation','Multi-touch attribution across paid and organic'],
    tools:['Google Ads','Meta Ads','Google Analytics','Optimizely','Salesforce','HubSpot'],
-   sp:['search','social','funnel','seo','crm','abm','creative','bi','pr'],
+   sp:['search','social','funnel','seo','crm','abm','creative','bi','pr','lead'],
    cl:[['Maverick Helicopter Tours','$13M','more online bookings a year; revenue per visitor up 40%'],['Hawaii VA Loans','$35M+','in home loans a year across paid search, social and display'],['Radian Telescopes','',''],['Hill\'s Pet Nutrition','',''],['YogaSix','','']]},
   {a:2011.7,b:2015.2,w:'2011–2015',t:'Senior Director of Demand Generation',c:'ACTIVE Network',l:'B2B SaaS · San Diego, CA',
    sum:'Owned demand generation across 12 B2B SaaS products with a team of 4, partnering with product and sales.',
    feat:['Paid, organic, PR, ABM and events run as one system','SQL forecasting and pipeline reporting','Mobile-first CRO testing'],
    tools:['Salesforce','Marketo','VWO','Google Ads','LinkedIn Ads'],
-   sp:['search','funnel','seo','crm','abm','bi','pr'],
+   sp:['search','funnel','seo','crm','abm','bi','pr','lead'],
    cl:[['ACTIVE Network','1,400+','more sales qualified leads a month']]},
   {a:2008.6,b:2011.7,w:'2008–2011',t:'Director of Search Marketing',c:'Business Online',l:'Search agency · San Diego, CA',
    sum:'Ran paid search, SEO and retargeting for SaaS and subscription brands, optimizing to down-funnel conversion and retention.',
@@ -670,12 +681,6 @@ const cases={
    facts:[['130K','new customers in 2024'],['3.2','LTV:CAC'],['+80%','CTV ROAS, direct vs. programmatic']],
    tools:['The Trade Desk','Amazon DSP','Innovid','Northbeam','Haus','Power BI'],
    chart:{cats:['CTV ROAS'],before:[100],after:[180],unit:'Index, programmatic = 100'}},
-  trueclassic:{logos:['True Classic Tees'],k:'Intermedia · Paid Social & Audience Strategy',t:'New Customers at Scale for True Classic Tees',big:'25,000',bl:'new customers a month at a CPA 20% under goal',
-   ctx:'At Intermedia I led paid social and CTV acquisition for True Classic Tees, a fast-growing DTC apparel brand.',
-   steps:['Scaled paid social acquisition with native video and CTV.','Built an audience-first strategy using CDPs and identity graphs.','Lifted paid social and CTV ROAS 20–30% across campaigns.','Held cost per acquisition 20% under the client’s goal at volume.'],
-   facts:[['25K','new customers a month'],['−20%','CPA vs. goal'],['+20–30%','paid social and CTV ROAS']],
-   tools:['Meta Ads','Amazon DSP','Adobe CDP','Northbeam','Haus','Power BI'],
-   chart:{cats:['CPA'],before:[100],after:[80],unit:'Index, goal = 100'}},
   motive:{logos:['Apple Music'],k:'Motive Interactive · Subscription Growth',t:'Scaling Apple Music at 600% ROAS',big:'80,000',bl:'paid subscriptions a month',
    ctx:'Motive Interactive runs performance campaigns for app and subscription brands. As Director of Performance Media I owned strategy, execution and reporting for Apple Music.',
    steps:['Combined paid search, paid social, programmatic and CTV in one plan.','Added performance-based affiliate partnerships, paid only on results.','Bought in-app inventory through an in-house platform with LiveRamp audiences and AppsFlyer measurement.'],
@@ -701,6 +706,7 @@ const spec={
   seo:'Organic search plus generative-engine and app-store optimization.',
   crm:'Onboarding, retention and win-back journeys in Braze, HubSpot and Salesforce, judged on LTV.',
   abm:'B2B pipeline from paid, organic, events and account-based programs: 1,400+ more sales qualified leads a month at ACTIVE Network, 100,000+ sales accepted leads for Workday.',
+  lead:'Built and led growth and media teams of up to 10, with 70+ people hired across agencies and brands.',
   pr:'Organic social and PR run alongside paid media, from launches to always-on brand channels; part of the demand engine at ACTIVE Network.',
   bi:'Executive and channel dashboards in Looker Studio, Tableau and Power BI that tie spend to pipeline, revenue and LTV:CAC.',
   creative:'Creative built to test: hooks, formats and regional variants, scaled on what wins. 20+ new creatives a week at Outlier.'
@@ -734,7 +740,7 @@ const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElemen
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function logo(name){const L=LOGO[name];if(!L)return `<span class="wm" translate="no">${esc(name)}</span>`;const im=`<img src="${L.src}" alt="${esc(name)} logo" class="${L.inv?'inv':''}" translate="no" loading="lazy" decoding="async">`;return L.icon?`${im}<span class="wm" translate="no" style="margin-left:10px">${esc(name)}</span>`:im}
-const SPN={search:'Paid Search',social:'Paid Social',ctv:'CTV & Linear',prog:'Programmatic',funnel:'Conversion Funnel Optimization',ai:'AI Systems Dev',infl:'Affiliates & Influencers',seo:'Organic SEO, GEO & ASO',crm:'CRM & E-Mail',abm:'Demand Generation & ABM',bi:'BI Dashboards',pr:'Social & PR',creative:'Performance Creative Strategy'};
+const SPN={search:'Paid Search',social:'Paid Social',ctv:'CTV & Linear',prog:'Media Strategy',funnel:'Conversion Funnel Optimization',ai:'AI Systems Dev',infl:'Affiliates & Influencers',seo:'Organic SEO, GEO & ASO',crm:'CRM & E-Mail',abm:'Demand Generation & ABM',bi:'BI Dashboards',pr:'Social & PR',lead:'Team Leadership',creative:'Performance Creative Strategy'};
 
 /* creds */
 $('#edulist').innerHTML=EDU.map(e=>`<div class="ed"><img src="${LOGO[e.logo].src}" alt="${esc(e.org)} logo"><div><h3>${esc(e.title)}</h3><p>${esc(e.org)} · ${esc(e.note)}</p><p class="eyebrow edate">${esc(e.when)}</p></div></div>`).join('');
@@ -747,11 +753,11 @@ const lk=(n,cls,inner)=>URL[n]?`<a class="${cls}" href="${URL[n]}" target="_blan
 /* brand wall */
 /* each group: brands with a result become tiles, the rest show as logos */
 const GROUPS=[
-  ['Subscription & Mobile Apps',['Outlier','Apple Music','DraftKings','Lyft','Ibotta','FASTer Way to Fat Loss','Consumer Cellular']],
-  ['Financial & Insurance',['The Hartford','CarShield','National Debt Relief','Hawaii VA Loans','NerdWallet','Norton LifeLock']],
-  ['Ecommerce',['True Classic Tees','Hungryroot','Relaxium','SharkNinja','SoClean','LifeVac','Hill\'s Pet Nutrition','RejuvaHealth','Tiny Health','Blue Nile']],
+  ['Subscription & Mobile Apps',['Outlier','Apple Music','DraftKings','Ibotta','FASTer Way to Fat Loss','Consumer Cellular','Norton LifeLock']],
+  ['Financial & Insurance',['The Hartford','CarShield','National Debt Relief','Hawaii VA Loans','NerdWallet']],
+  ['Ecommerce',['True Classic Tees','Hungryroot','Relaxium','SoClean','LifeVac','Hill\'s Pet Nutrition','Blue Nile']],
   ['B2B & SaaS Technology',['Workday','Snaplogic','Viasat','ACTIVE Network','DIRECTV for Business','Hoylu','Shipwell','ESET','SAP']],
-  ['Location-Based Businesses',['HairClub','Aegis Living','YogaSix','Tri-City Medical Center']]
+  ['Location-Based Businesses',['HairClub','Aegis Living','YogaSix','Tri-City Medical Center','Thomas J. Henry Injury Attorneys']]
 ];
 const tile=b=>lk(b[0],'bt',`<div class="logo">${logo(b[0])}</div><div><div class="v num">${esc(b[2])}</div><div class="d">${esc(b[3])}</div></div><span class="ext" aria-hidden="true">↗</span>`);
 $('#bwall').innerHTML=GROUPS.map(([g,names])=>{
@@ -782,7 +788,7 @@ $('#caselist').innerHTML=Object.entries(cases).map(([id,c])=>{
    {c:'Maverick Helicopter Tours',ch:'Conversion Rate Optimization',m:'case-maverick.jpg',ma:'Maverick helicopter flying over the Grand Canyon',at:'MainPath Marketing · Sr. Director of Performance Marketing',b1:'#1c1c1c',b2:'#ce202f',b2t:'#ffffff',fg:'#ffffff',
     t:'Optimizing the site for revenue, not clicks',big:'+40%',bl:'website revenue per visitor',
     how:['Moved the KPI from cost per booking to total ROAS','Ran continuous CRO experiments across the booking funnel','Increased online bookings by $13M a year'],
-    chart:{type:'step',h:'Revenue per visitor across test waves',xl:['Baseline','Test 6'],ys:[100,106,111,119,126,133,140],lab0:'100',lab1:'140',ks:[['+$13M','online bookings a year'],['+40%','revenue per visitor']]}}
+    chart:{type:'variants',xl:['',''],h:'Booking funnel test: 4 variations',note:'Illustrative test data, indexed to the control; the winner’s +40% revenue per visitor is the documented result.',vs:[['Control',100,100],['Variation B',108,105],['Variation C',128,140],['Variation D',97,95]],win:2,legend:[['cr','Conversion rate'],['rpv','Revenue per visitor']],ks:[['+$13M','online bookings a year'],['+40%','revenue per visitor']]}}
   ];
   const MED={search:(w)=>`<svg viewBox="0 0 900 470" role="img" aria-label="Illustration of a search results page with a sponsored result"><rect width="900" height="470" fill="#f4f6fb"/><rect x="60" y="48" width="780" height="58" rx="29" fill="#fff" stroke="#d6dbe8"/><circle cx="100" cy="77" r="12" fill="none" stroke="${w.b1}" stroke-width="4"/><line x1="109" y1="86" x2="120" y2="97" stroke="${w.b1}" stroke-width="4" stroke-linecap="round"/><text x="140" y="85" font-family="Manrope,sans-serif" font-size="22" fill="#333">hr software for growing companies</text><rect x="60" y="138" width="780" height="120" rx="16" fill="#fff" stroke="${w.b2}" stroke-width="3"/><text x="88" y="172" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="${w.b2}">SPONSORED</text><text x="88" y="208" font-family="Manrope,sans-serif" font-size="26" font-weight="800" fill="${w.b1}">Human Capital Management Built for Change</text><rect x="88" y="226" width="520" height="12" rx="6" fill="#dfe4ee"/><rect x="60" y="282" width="780" height="70" rx="14" fill="#fff" stroke="#e3e7f0"/><rect x="88" y="304" width="360" height="14" rx="7" fill="#c9d0de"/><rect x="88" y="328" width="540" height="10" rx="5" fill="#e3e7f0"/><rect x="60" y="370" width="780" height="70" rx="14" fill="#fff" stroke="#e3e7f0"/><rect x="88" y="392" width="300" height="14" rx="7" fill="#c9d0de"/><rect x="88" y="416" width="480" height="10" rx="5" fill="#e3e7f0"/></svg>`,
    ctv:(w)=>`<svg viewBox="0 0 900 470" role="img" aria-label="Illustration of a connected TV screen playing an ad"><defs><linearGradient id="ctvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16406f"/><stop offset="1" stop-color="#0a1f3d"/></linearGradient></defs><rect width="900" height="470" fill="#0a1a30"/><rect x="110" y="40" width="680" height="360" rx="18" fill="#111"/><rect x="126" y="56" width="648" height="328" rx="8" fill="url(#ctvg)"/><path d="M190 300 h120 l40 -50 h170 l50 50 h70 a20 20 0 0 1 20 20 v20 h-490 v-20 a20 20 0 0 1 20 -20z" fill="${w.b2}" opacity=".95"/><circle cx="290" cy="345" r="26" fill="#111" stroke="#ddd" stroke-width="6"/><circle cx="590" cy="345" r="26" fill="#111" stroke="#ddd" stroke-width="6"/><text x="160" y="120" font-family="Manrope,sans-serif" font-size="30" font-weight="800" fill="#fff">Protect your car</text><rect x="160" y="140" width="300" height="12" rx="6" fill="rgba(255,255,255,.35)"/><rect x="640" y="80" width="110" height="34" rx="17" fill="rgba(0,0,0,.45)"/><text x="695" y="103" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#fff">AD · 0:15</text><rect x="126" y="372" width="648" height="6" fill="rgba(255,255,255,.2)"/><rect x="126" y="372" width="260" height="6" fill="${w.b2}"/><rect x="400" y="400" width="100" height="22" fill="#111"/><rect x="330" y="420" width="240" height="12" rx="6" fill="#111"/></svg>`};
@@ -809,6 +815,14 @@ $('#caselist').innerHTML=Object.entries(cases).map(([id,c])=>{
     if(c.type==='step'){const P=pts(c.ys,80,Math.max(...c.ys)*1.06);let d='M'+P[0][0]+' '+P[0][1];for(let i=1;i<P.length;i++)d+=` H${P[i][0].toFixed(1)} V${P[i][1].toFixed(1)}`;
       g+=`<path class="ca" d="${d} V${Y1} H${X0}Z" fill="var(--b2)" opacity=".18"/><path class="ln" pathLength="1" d="${d}" fill="none" stroke="var(--b2)" stroke-width="4"/>`;
       P.slice(1).forEach((q,i)=>{g+=`<circle class="cl" cx="${q[0]}" cy="${q[1]}" r="4.5" fill="var(--b2)" stroke="currentColor" stroke-width="1.5" style="transition-delay:${200+i*120}ms"/>`});const a=P[0],b=P[P.length-1];g+=lab(a[0]+4,a[1]-12,c.lab0,'start')+lab(b[0]-4,b[1]-14,c.lab1,'end','var(--b2)')}
+    if(c.type==='variants'){const n=c.vs.length,gw=(X1-X0)/n,bw=24,mx=150,hy=v=>v/mx*(Y1-Y0-6);
+      c.vs.forEach(([nm,cr,rv],i)=>{const W=i===c.win,cx=X0+gw*(i+.5),o=W?1:.45;
+        if(W)g+=`<rect class="cl" x="${(cx-gw/2+4).toFixed(1)}" y="${Y0-26}" width="${(gw-8).toFixed(1)}" height="${Y1-Y0+26}" rx="10" fill="var(--b2)" fill-opacity=".12" stroke="var(--b2)" stroke-opacity=".6"/><text class="cl" x="${cx}" y="${Y0-11}" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="1.5" fill="var(--b2)" ${F}>WINNER</text>`;
+        [[cr,'rgba(255,255,255,.75)',cx-bw-2],[rv,'var(--b2)',cx+2]].forEach(([v,col,x],k)=>{const h=hy(v);
+          g+=`<rect class="bar" x="${x.toFixed(1)}" y="${(Y1-h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="3" fill="${col}" opacity="${o}" style="transform-box:fill-box;transition-delay:${i*90+k*40}ms"/>`;
+          if(W)g+=`<text class="cl" x="${(x+bw/2).toFixed(1)}" y="${(Y1-h-7).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="${k?'var(--b2)':'currentColor'}" ${F}>+${v-100}%</text>`});
+        g+=`<text x="${cx}" y="${Y1+20}" text-anchor="middle" font-size="12.5" font-weight="${W?800:500}" fill="currentColor" opacity="${W?1:.7}" ${F}>${esc(nm)}</text>`});
+      return `<svg viewBox="0 0 400 252" role="img" aria-label="${esc(c.h)}: ${esc(c.vs.map(v=>v[0]+' conversion rate '+v[1]+', revenue per visitor '+v[2]).join('; '))}, index control = 100"><line x1="${X0}" y1="${Y1}" x2="${X1}" y2="${Y1}" stroke="currentColor" opacity=".3"/>${g}</svg>${leg}`}
     return `<svg viewBox="0 0 400 252" role="img" aria-label="${esc(c.h)}: illustrative trend from ${esc(c.lab0||c.labA||'')} to ${esc(c.lab1||c.labB||'')}">${axis}${g}</svg>${leg}`};
   const bars=(c)=>{const mx=Math.max(...c.rows.map(r=>r[1])),H=200,bw=110,gap=70,x0=60;let g='';
     c.rows.forEach((r,i)=>{const h=Math.max(6,r[1]/mx*H),x=x0+i*(bw+gap),y=230-h;const lab=c.idx?r[1]:(c.u+r[1].toLocaleString('en-US')+c.s);
@@ -818,7 +832,7 @@ $('#caselist').innerHTML=Object.entries(cases).map(([id,c])=>{
     <div><div class="shd"><div class="lchip">${logo(w.c)}</div></div>
     <p class="at">${esc(w.at)}</p><div class="big num">${esc(w.big)}</div><p class="bl">${esc(w.bl)}</p><h3>${esc(w.t)}</h3>
     <ul>${w.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><div class="ph lph">${media(w)}</div></div>
-    <div class="rcol"><div class="chart"><h4>${esc(w.chart.h)}</h4>${w.chart.type?CH(w.chart):bars(w.chart)}${w.chart.type?'<small>Illustrative trend; start and end values are the documented results.</small>':(w.chart.idx?'<small>Index, first bar = 100</small>':'')}<div class="ks">${w.chart.ks.map(k=>`<div><b class="num">${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div></div></div></article>`).join('');
+    <div class="rcol"><div class="chart"><h4>${esc(w.chart.h)}</h4>${w.chart.type?CH(w.chart):bars(w.chart)}${w.chart.type?`<small>${esc(w.chart.note||'Illustrative trend; start and end values are the documented results.')}</small>`:(w.chart.idx?'<small>Index, first bar = 100</small>':'')}<div class="ks">${w.chart.ks.map(k=>`<div><b class="num">${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div></div></div></article>`).join('');
   dots.innerHTML=W.map((w,i)=>`<button class="cdot" role="tab" aria-selected="${i===0}" aria-controls="win-${i}" data-i="${i}" aria-label="${esc(w.c)}, ${esc(w.ch)}"></button>`).join('');
   const sl=[...tr.children];let cur=0;
   const go=i=>{i=Math.max(0,Math.min(sl.length-1,i));tr.scrollTo({left:sl[i].offsetLeft-tr.offsetLeft,behavior:RM?'auto':'smooth'})};
@@ -860,7 +874,7 @@ document.querySelectorAll('.vh').forEach((h,r)=>h.querySelectorAll('span').forEa
 
 /* specialties */
 const yrs=k=>jobs.filter(j=>j.sp.includes(k)).reduce((s,j)=>s+(j.b-j.a),0);
-const SK=['search','social','ctv','prog','funnel','creative','infl','seo','crm','pr','abm','bi','ai'];const Y=Object.fromEntries(SK.map(k=>[k,Math.round(yrs(k))]));Y.social=18;Y.abm=14;Y.creative=15;Y.bi=16;Y.infl=11;Y.seo=20;Y.crm=16;Y.pr=14;const YM=Math.max(...Object.values(Y));
+const SK=['search','social','ctv','prog','funnel','infl','seo','crm','pr','abm','bi','lead','ai'];const Y=Object.fromEntries(SK.map(k=>[k,Math.round(yrs(k))]));Y.social=18;Y.abm=14;Y.creative=15;Y.bi=16;Y.infl=11;Y.seo=20;Y.crm=16;Y.pr=14;Y.lead=13;Y.funnel=17;const YM=Math.max(...Object.values(Y));
 $('#splist').innerHTML=SK.map(k=>`<button class="spb" aria-pressed="false" data-sp="${k}"><b>${SPN[k]}</b><span class="y num">${Y[k]} yrs</span><p>${esc(spec[k])}</p><span class="bar"><i style="--s:${Y[k]/YM}"></i></span></button>`).join('');
 (function radar(){const s=$('#radar'),cx=260,cy=236,R=170,n=SK.length;let g='';
   const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
@@ -888,6 +902,71 @@ $('#splist').innerHTML=SK.map(k=>`<button class="spb" aria-pressed="false" data-
   const pick=g=>{const k=g.dataset.k,on=g.getAttribute('aria-pressed')==='true';s.querySelectorAll('g.dot').forEach(d=>d.setAttribute('aria-pressed',d===g&&!on));filt(on?'all':k,!on)};
   s.addEventListener('click',e=>{const g=e.target.closest('g.dot');if(!g)return;if(e.pointerType==='touch'&&cur!==g){show(g);return}pick(g)});
   s.addEventListener('keydown',e=>{const g=e.target.closest('g.dot');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g)}if(e.key==='Escape')hide()});
+})();
+/* AI creative engine: always-on testing race (continuous, conversion rate) */
+(function(){const race=$('#ctrace'),wk=$('#ctweek'),st=$('#ctstat');if(!race)return;
+  const ADS=[['A',1,0,132,2,3,7],['A',2,0,112,2,3,6],['A',3,0,96,1,2,7],['B',1,1,104,2,3,6],['B',2,2,88,1,2,8],['C',1,3,152,3,3,8],['C',2,4,100,2,2,7],['D',1,6,118,2,3,7],['E',1,7,178,3,3,8],['E',2,8,96,1,2,8],['F',1,10,122,2,3,7],['G',1,11,205,3,5,6],['G',2,12,110,2,2,8],['H',1,14,145,2,3,7],['I',1,16,168,3,4,6]].map(a=>({h:a[0],n:a[1],s:a[2],p:a[3],r:a[4],hold:a[5],f:a[6],y:null,o:0,w:0}));
+  const raw=(a,d)=>70+(a.p-70)*Math.min(1,(d+1)/a.r);
+  const val=(a,w)=>{const d=w-a.s;if(d<0)return null;const d0=Math.floor(d),k=d-d0,e=k*k*(3-2*k);return raw(a,d0)+(raw(a,d0+1)-raw(a,d0))*e};
+  const CR=v=>2+(Math.max(70,v)-70)/(205-70)*2.5;
+  const WEEKS=19,SLOTS=7,RH=46,MAXCR=4.6,SPW=1640,HIDE=SLOTS*RH+40;
+  ADS.forEach(a=>{a.el=document.createElement('div');a.el.className='ctb';a.lab=document.createElement('div');a.lab.className='ctl';a.lab.textContent=`Hook ${a.h} · Ad ${a.n}`;a.tag=document.createElement('em');a.num=document.createElement('span');a.el.append(a.tag,a.num);race.append(a.lab,a.el);a.y=HIDE});
+  let raf,t0,lead=null,changes=0,flashUntil=0,played=false,best=2;
+  let lastNow=0;function draw(T,now,snap){const dt=Math.min(.25,Math.max(0,(now-lastNow)/1000));lastNow=now;const ky=1-Math.exp(-dt/.18),ko=1-Math.exp(-dt/.25),kw=1-Math.exp(-dt/.12);const live=ADS.map(a=>({a,v:val(a,T)})).filter(o=>o.v!=null).sort((x,y)=>y.v-x.v);
+    const top=live[0].a;if(lead&&top!==lead){changes++;flashUntil=now+1800}lead=top;best=Math.max(best,CR(live[0].v));
+    ADS.forEach(a=>{const r=live.findIndex(o=>o.a===a),on=r>-1&&r<SLOTS,v=r>-1?live[r].v:70,isTop=a===top;
+      const ty=on?r*RH:HIDE,to=on?1:0,tw=on?CR(v)/MAXCR:a.w;a.y+=(ty-a.y)*(snap?1:ky);a.o+=(to-a.o)*(snap?1:ko);a.w+=(tw-a.w)*(snap?1:kw);
+      a.el.style.transform=a.lab.style.transform=`translateY(${a.y.toFixed(1)}px)`;a.el.style.opacity=a.o.toFixed(3);a.lab.style.opacity=(a.o*(isTop?1:.8)).toFixed(3);
+      a.el.style.width=`calc((100% - 140px) * ${a.w.toFixed(4)})`;a.num.textContent=CR(v).toFixed(1)+'%';
+      const fresh=r>-1&&T-a.s<1.2,cls=isTop?(now<flashUntil?'crown flash':'crown'):fresh?'nw':'';
+      if(a.tag.className!==cls){a.tag.className=cls;a.tag.textContent=isTop?(now<flashUntil?'New champion':'Champion'):fresh?'New':''}
+      a.tag.style.display=cls?'':'none';a.el.style.backgroundColor=isTop?'#e7cb6b':'rgba(200,169,106,.5)';a.el.style.color=isTop?'#4a0812':'#2a0a0f'});
+    wk.textContent='Week '+(Math.min(WEEKS,Math.floor(T))+1);
+    st.innerHTML=`<span><b>${ADS.filter(a=>a.s<=T).length}</b>ads tested</span><span><b>${changes}</b>champion changes</span><span><b>${best.toFixed(1)}%</b>best conversion rate</span>`}
+  const play=()=>{cancelAnimationFrame(raf);clearTimeout(play.rt);lead=null;changes=0;best=2;flashUntil=0;ADS.forEach(a=>{a.y=HIDE;a.o=0;a.w=0});
+    if(RM){for(let w=0;w<=WEEKS;w++)draw(w,0,true);return}t0=performance.now();lastNow=t0;
+    (function f(){const now=performance.now(),T=Math.min(WEEKS,(now-t0)/SPW);draw(T,now,false);if(now-t0<WEEKS*SPW+1500)raf=requestAnimationFrame(f);else play.rt=setTimeout(play,15000)})()};
+  draw(0,0,true);$('#ctrp').onclick=play;
+  new IntersectionObserver(es=>{if(es[0].isIntersecting&&!played){played=true;play()}},{threshold:.4}).observe(race);
+})();
+/* specialties: 3D extruded radar (canvas, no library) */
+(function(){const cv=$('#radar3d'),ctx=cv.getContext('2d'),tip=$('#rtip'),keys=$('#r3keys'),N=SK.length;
+  const SN=k=>SPN[k].replace('Conversion Funnel Optimization','Funnel | CRO').replace('Affiliates & Influencers','Affiliates | Influencers').replace('Organic SEO, GEO & ASO','SEO | GEO | ASO').replace('CRM & E-Mail','CRM | E-Mail').replace('Demand Generation & ABM','Demand Gen | ABM').replace('Performance Creative Strategy','Performance Creative');
+  const S={yaw:.3,pitch:.6,vy:0,grow:RM?1:0,hover:null,focus:null,sel:null,drag:null,vis:false,W:0,H:0,dpr:1,mx:null,my:null};
+  const size=()=>{const r=cv.getBoundingClientRect();S.dpr=Math.min(2,devicePixelRatio||1);S.W=r.width;S.H=r.height;cv.width=r.width*S.dpr;cv.height=r.height*S.dpr};size();addEventListener('resize',size);
+  const cam=(x,y,z)=>{const c=Math.cos(S.yaw),s=Math.sin(S.yaw),x1=x*c-z*s,z1=x*s+z*c,cp=Math.cos(S.pitch),sp=Math.sin(S.pitch);return[x1,y*cp-z1*sp,z1*cp+y*sp]};
+  const proj=(x,y,z)=>{const[a,b,c]=cam(x,y,z),sc=Math.min(S.W,S.H*1.6)*.78*5/4/(5-c);return[S.W/2+a*sc,S.H*.5-b*sc,c]};
+  const ang=i=>-Math.PI/2+i*2*Math.PI/N;
+  const label=(k,x,y,a,act)=>{ctx.globalAlpha=a;ctx.textAlign='center';ctx.fillStyle=act?'#8e1a2c':'#4a0812';ctx.font='700 13px Manrope,sans-serif';ctx.fillText(SN(k),x,y-8);ctx.fillStyle='#8a6d3b';ctx.font='800 12px Manrope,sans-serif';ctx.fillText(Y[k]+' yrs',x,y+7);ctx.globalAlpha=1};
+  let pts=[];
+  function draw(g){const R=1.25,T=.18*g+.02;
+    for(let l=1;l<=4;l++){ctx.beginPath();SK.forEach((_,i)=>{const a=ang(i),[x,y]=proj(Math.cos(a)*R*l/4,0,Math.sin(a)*R*l/4);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.strokeStyle='rgba(138,109,59,.35)';ctx.lineWidth=1;ctx.stroke()}
+    const[x0,y0]=proj(0,0,0);SK.forEach((_,i)=>{const a=ang(i),[x,y]=proj(Math.cos(a)*R,0,Math.sin(a)*R);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x,y);ctx.strokeStyle='rgba(138,109,59,.25)';ctx.stroke()});
+    const V=SK.map((k,i)=>{const a=ang(i),r=R*Y[k]/YM*(.15+.85*g);return[Math.cos(a)*r,Math.sin(a)*r]});
+    V.map((a,i)=>{const b=V[(i+1)%N];return{q:[[a[0],0,a[1]],[b[0],0,b[1]],[b[0],T,b[1]],[a[0],T,a[1]]],d:cam((a[0]+b[0])/2,T/2,(a[1]+b[1])/2)[2]}}).sort((a,b)=>a.d-b.d).forEach(s=>{const sp=s.q.map(p=>proj(...p));ctx.beginPath();sp.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle='rgba(110,18,32,.85)';ctx.fill();ctx.strokeStyle='rgba(74,8,18,.4)';ctx.stroke()});
+    ctx.beginPath();V.forEach((p,i)=>{const[x,y]=proj(p[0],T,p[1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();
+    const[cx0,cy0]=proj(0,T,0),gr=ctx.createRadialGradient(cx0,cy0,10,cx0,cy0,S.W*.35);gr.addColorStop(0,'rgba(200,169,106,.95)');gr.addColorStop(1,'rgba(142,26,44,.9)');ctx.fillStyle=gr;ctx.fill();ctx.strokeStyle='#4a0812';ctx.lineWidth=2;ctx.stroke();
+    const on=S.focus||S.hover||S.sel;
+    pts=SK.map((k,i)=>{const[x,y,d]=proj(V[i][0],T,V[i][1]);return{k,x,y,d,i}}).sort((a,b)=>a.d-b.d);
+    pts.forEach(p=>{const act=on===p.k;ctx.beginPath();ctx.arc(p.x,p.y,act?8:5.5,0,7);ctx.fillStyle=act?'#8e1a2c':'#e7cb6b';ctx.fill();ctx.strokeStyle='#4a0812';ctx.lineWidth=2;ctx.stroke();
+      const a=ang(p.i),[lx,ly,ld]=proj(Math.cos(a)*(R+.24),0,Math.sin(a)*(R+.24));label(p.k,lx,ly+6,.45+.55*Math.max(0,Math.min(1,(ld+1.5)/3)),act)})}
+  const hit=(x,y)=>{let b=null,bd=22;pts.forEach(p=>{const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;b=p}});return b};
+  const show=k=>{if(!k){tip.hidden=true;return}const p=pts.find(q=>q.k===k);if(!p)return;tip.innerHTML=`<b>${esc(SPN[k])}</b><span class="y num">${Y[k]} yrs</span><p>${esc(spec[k])}</p>`;tip.hidden=false;const half=Math.min(150,S.W*.4);tip.style.left=Math.max(half,Math.min(S.W-half,p.x))+'px';tip.style.top=(p.y-6)+'px'};
+  const pick=k=>{const off=S.sel===k;S.sel=off?null:k;keys.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.sel));filt(off?'all':k,!off)};
+  function frame(){requestAnimationFrame(frame);if(!S.vis)return;if(S.grow<1)S.grow=Math.min(1,S.grow+.012);
+    if(!S.drag){S.yaw+=S.vy;S.vy*=.94;if(!RM&&!S.hover&&!S.focus&&Math.abs(S.vy)<.001)S.yaw+=.0013125}
+    ctx.setTransform(S.dpr,0,0,S.dpr,0,0);ctx.clearRect(0,0,S.W,S.H);draw(1-Math.pow(1-S.grow,3));
+    if(S.focus)show(S.focus);else if(!S.drag&&S.mx!=null){const h=hit(S.mx,S.my);S.hover=h?h.k:null;show(S.hover);cv.style.cursor=h?'pointer':''}}
+  const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  cv.addEventListener('pointerdown',e=>{S.drag={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{[S.mx,S.my]=pt(e);if(!S.drag)return;const dx=e.clientX-S.drag.x,dy=e.clientY-S.drag.y;S.drag.m+=Math.abs(dx)+Math.abs(dy);S.yaw-=dx*.008;S.pitch=Math.max(.15,Math.min(1.1,S.pitch+dy*.004));S.vy=-dx*.006;S.drag.x=e.clientX;S.drag.y=e.clientY});
+  cv.addEventListener('pointerup',e=>{const d=S.drag;S.drag=null;if(d&&d.m<6){const[x,y]=pt(e),h=hit(x,y);if(h){if(e.pointerType==='touch'&&S.hover!==h.k){S.hover=h.k;S.mx=x;S.my=y;return}pick(h.k)}}});
+  cv.addEventListener('pointerleave',()=>{if(S.drag)return;S.mx=S.my=null;S.hover=null;if(!S.focus)tip.hidden=true});
+  keys.innerHTML=SK.map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(SPN[k])}, ${Y[k]} years: ${esc(spec[k])}</button>`).join('');
+  keys.addEventListener('focusin',e=>{const b=e.target.closest('button');if(b)S.focus=b.dataset.k});
+  keys.addEventListener('focusout',()=>{S.focus=null;tip.hidden=true});
+  keys.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
+  new IntersectionObserver(es=>es.forEach(en=>{S.vis=en.isIntersecting}),{threshold:.1}).observe(cv);frame();
 })();
 /* tools */
 $('#tgroups').innerHTML=TOOLS.map(g=>`<div class="tg"><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><div class="badges">${g.items.map(badge).join('')}</div></div>`).join('');
@@ -932,7 +1011,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 
 /* 3D funnel (canvas, no library) */
 (function(){
-  const cv=$('#funnel'),cx=cv.getContext('2d'),labs=$('#flabs');let W,H,DPR,run=!RM,tilt=.5,rot=0,drag=null;
+  const cv=$('#funnel'),cx=cv.getContext('2d'),labs=$('#flabs');let W,H,DPR,run=!RM,tilt=.5,rot=0,drag=null;const SP=.252;
   const ST=[{y:-1.25,r:1.55,n:'Reach',s:'CTV & Linear, Programmatic'},{y:-.6,r:1.18,n:'Engage',s:'Paid Social'},{y:.02,r:.86,n:'Intent',s:'Paid Search'},{y:.6,r:.58,n:'Convert',s:'Funnel Optimization'},{y:1.15,r:.36,n:'Lifetime Value',s:'AI-Driven Retention & LTV'}];
   ST.forEach(s=>{const d=el('div','flab',`<div><b>${s.n}</b><small>${s.s}</small></div>`);labs.appendChild(d);s.el=d});
   const N=900,P=[];const rad=y=>{if(y<=ST[0].y)return ST[0].r;for(let i=0;i<ST.length-1;i++){const a=ST[i],b=ST[i+1];if(y<=b.y){const k=(y-a.y)/(b.y-a.y);return a.r+(b.r-a.r)*k}}return ST[4].r*(1-(y-ST[4].y)*.8)};
@@ -944,8 +1023,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
     // rings back halves
     ST.forEach((s,i)=>ring(s,i,true));
     const pts=[];for(const p of P){
-      if(run){p.y+=p.v*(p.out?1.6:1);p.a+=.006+(.02*(1.6-rad(p.y)));if(p.y>p.leak&&!p.out){p.out=1}
-        if(p.out)p.w+=.02;if(p.y>2.1||p.w>3.2)spawn(p,false)}
+      if(run){p.y+=p.v*(p.out?1.6:1)*SP;p.a+=(.006+(.02*(1.6-rad(p.y))))*SP;if(p.y>p.leak&&!p.out){p.out=1}
+        if(p.out)p.w+=.02*SP;if(p.y>2.1||p.w>3.2)spawn(p,false)}
       const r=rad(p.y)*p.f+(p.out?p.w*.5:0);const a=p.a+rot;const x=Math.cos(a)*r,z=Math.sin(a)*r;const q=proj(x,p.y,z);
       const below=p.y>ST[4].y;pts.push([q,p.out,below,p.y])}
     pts.sort((a,b)=>b[0][3]-a[0][3]);
@@ -954,12 +1033,10 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
     ST.forEach((s,i)=>ring(s,i,false));
     // labels
     ST.forEach(s=>{const q=proj(s.r+.08,s.y,0);s.el.style.left=(q[0]+10)+'px';s.el.style.top=q[1]+'px'});
-    if(run)rot+=.0016;if(run||drag)requestAnimationFrame(frame)}
+    if(run)rot+=.0016*SP;if(run||drag)requestAnimationFrame(frame)}
   function ring(s,i,back){cx.beginPath();const seg=64;let first=true;for(let k=0;k<=seg;k++){const a=k/seg*Math.PI*2;const z=Math.sin(a)*s.r;if(back?z<0:z>=0){first=true;continue}const q=proj(Math.cos(a)*s.r,s.y,z);if(first){cx.moveTo(q[0],q[1]);first=false}else cx.lineTo(q[0],q[1])}
     cx.strokeStyle=back?'rgba(230,211,166,.22)':'rgba(230,211,166,.75)';cx.lineWidth=back?1:1.6;cx.stroke()}
   size();addEventListener('resize',()=>{size();if(!run)frame()});frame();
-  const pb=$('#fplay');pb.textContent=run?'Pause Motion':'Play Motion';pb.setAttribute('aria-pressed',!run);
-  pb.onclick=()=>{run=!run;pb.textContent=run?'Pause Motion':'Play Motion';pb.setAttribute('aria-pressed',!run);if(run)frame()};
   cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,t:tilt,r:rot};cv.setPointerCapture(e.pointerId);if(!run)frame()});
   cv.addEventListener('pointermove',e=>{if(!drag)return;tilt=Math.max(-.1,Math.min(.9,drag.t+(e.clientY-drag.y)*.004));rot=drag.r+(e.clientX-drag.x)*.008});
   cv.addEventListener('pointerup',()=>{drag=null});cv.style.touchAction='pan-y';cv.style.cursor='grab';
@@ -984,8 +1061,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
       cx.fillStyle=i===n-1||f<1?'rgba(240,226,190,.95)':'rgba(230,211,166,.55)';const bw=cw/n*.62;cx.fillRect(x0+i*cw/n,base-h,bw,h)}
     cx.beginPath();for(let i=0;i<=40;i++){const q=i/40;if(q>k)break;const c=1-.2*q;const y=top+ (1-c)*0+ (base-top)*(.18+ (1-c)*1.6);cx[i?'lineTo':'moveTo'](x0+q*cw,y)}
     cx.strokeStyle='rgba(248,242,228,.75)';cx.setLineDash([5,5]);cx.lineWidth=1.6;cx.stroke();cx.setLineDash([]);
-    cx.font='700 12px Manrope,sans-serif';cx.fillStyle='rgba(240,226,190,1)';cx.fillText('Customers +'+Math.round(130*k)+'%',x0,top-14);
-    cx.fillStyle='rgba(248,242,228,.75)';cx.fillText('CAC −'+Math.round(20*k)+'%  (dashed)',x0,top+2);
+    cx.font='700 12px Manrope,sans-serif';cx.fillStyle='rgba(240,226,190,1)';cx.fillText('Conversion rate '+(2+2.5*k).toFixed(1)+'%',x0,top-14);
+    cx.fillStyle='rgba(248,242,228,.75)';cx.fillText('Cost per acquisition (dashed)',x0,top+2);
     cx.strokeStyle='rgba(230,211,166,.25)';cx.beginPath();cx.moveTo(x0-6,base+.5);cx.lineTo(x0+cw,base+.5);cx.stroke();
     // particles
     for(const p of P){const s=1.6+p.z*2.2;
@@ -995,12 +1072,12 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
     [0,1,2].forEach(i=>ring(gx(),cy,22+i*10,H*.2+i*14,'rgba(230,211,166,.7)',false));
   }
   function step(){
-    t++;if(t%4===0)spawn();if(t%18===0){wk=wk>=WEEKS?0:wk+1;const e=document.querySelector('#ewk b');if(e)e.textContent=Math.max(1,wk)}
+    const SP=.7,pt=t;t+=SP;if(Math.floor(t/4)>Math.floor(pt/4))spawn();if(Math.floor(t/18)>Math.floor(pt/18)){wk=wk>=WEEKS?0:wk+1;const e=document.querySelector('#ewk b');if(e)e.textContent=Math.max(1,wk)}
     const cy=H*.53;
     for(const p of P){
-      if(p.st===0){p.x+=p.vx*(1+p.z*.5);p.y+=(cy-p.y)*.006;if(p.x>=gx()){p.st=p.win?2:1;p.vy=p.win?0:(Math.random()<.5?-1:1)*(.4+Math.random())}}
-      else if(p.st===1){p.x+=p.vx*.5;p.y+=p.vy;p.vy*=1.04;p.a-=.022}
-      else{const tx=chartX()+Math.random()*W*.28,ty=H*.6;p.x+=(tx-p.x)*.03+.6;p.y+=(ty-p.y)*.03;if(p.x>chartX())p.a-=.03}}
+      if(p.st===0){p.x+=p.vx*(1+p.z*.5)*SP;p.y+=(cy-p.y)*.006*SP;if(p.x>=gx()){p.st=p.win?2:1;p.vy=p.win?0:(Math.random()<.5?-1:1)*(.4+Math.random())}}
+      else if(p.st===1){p.x+=p.vx*.5*SP;p.y+=p.vy*SP;p.vy*=1+.04*SP;p.a-=.022*SP}
+      else{const tx=chartX()+Math.random()*W*.28,ty=H*.6;p.x+=((tx-p.x)*.03+.6)*SP;p.y+=(ty-p.y)*.03*SP;if(p.x>chartX())p.a-=.03*SP}}
     for(let i=P.length-1;i>=0;i--)if(P[i].a<=0||P[i].x>W+10)P.splice(i,1);
   }
   function loop(){if(!run||!vis)return;step();draw();requestAnimationFrame(loop)}
@@ -1008,9 +1085,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   if(RM){wk=WEEKS;for(let i=0;i<140;i++){spawn();}for(let i=0;i<220;i++)step();wk=WEEKS;draw();const e=document.querySelector('#ewk b');if(e)e.textContent=WEEKS}else{for(let i=0;i<200;i++)step();draw()}
   addEventListener('resize',()=>{size();draw()});
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&run)loop()},{threshold:.1}).observe(cv);
-  const pb=document.getElementById('eplay');pb.textContent=run?'Pause Motion':'Play Motion';pb.setAttribute('aria-pressed',!run);
-  pb.onclick=()=>{run=!run;pb.textContent=run?'Pause Motion':'Play Motion';pb.setAttribute('aria-pressed',!run);if(run)loop()};
-})();
+  })();
 </script>
 </body>
 </html>

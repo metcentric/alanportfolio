@@ -39,7 +39,7 @@ jobs:
         if: steps.cfg.outputs.ready == 'true'
         run: |
           set -o pipefail
-          T="${DIR:-.}"
+          T="${DIR:-.}"; [ "$T" = "/" ] && T="."
           L="$RUNNER_TEMP/listing.txt"
           lftp -u "$USER","$PASS" "sftp://$HOST" -e "set sftp:auto-confirm yes; set cmd:fail-exit yes; cd \"$T\"; pwd; cls -1a; bye" | tee "$L"
           if grep -Eiq '(^|/)(wp-config\.php|wp-content|wp-admin|wp-includes)/?$' "$L"; then
@@ -50,7 +50,7 @@ jobs:
       - name: Mirror site to IONOS over SFTP
         if: steps.cfg.outputs.ready == 'true'
         run: |
-          T="${DIR:-.}"
+          T="${DIR:-.}"; [ "$T" = "/" ] && T="."
           lftp -u "$USER","$PASS" "sftp://$HOST" -e "
             set sftp:auto-confirm yes;
             set net:max-retries 3;
